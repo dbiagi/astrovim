@@ -11,6 +11,9 @@ return {
         -- install formatters
         "stylua",
 
+        -- install linters
+        "trivy",
+
         -- install debuggers
         "debugpy",
 
@@ -18,5 +21,12 @@ return {
         "tree-sitter-cli",
       },
     },
+  },
+  {
+    "WhoIsSethDaniel/mason-tool-installer.nvim",
+    opts = function(_, opts)
+      -- the terraform pack adds tfsec, which is deprecated in favor of trivy
+      opts.ensure_installed = vim.tbl_filter(function(tool) return tool ~= "tfsec" end, opts.ensure_installed or {})
+    end,
   },
 }

@@ -35,9 +35,6 @@ return {
   -- Markdown
   { import = "astrocommunity.markdown-and-latex.render-markdown-nvim" },
 
-  -- Project Manager
-  { import = "astrocommunity.project.projectmgr-nvim" },
-
   -- Unused functions/variables
   { import = "astrocommunity.utility.neodim" },
 
