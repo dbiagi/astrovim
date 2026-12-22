@@ -18,6 +18,9 @@ return {
         ignore_filetypes = { -- disable format on save for specified filetypes
         },
       },
+      -- never format Go through gopls (it reformats with gofumpt on save);
+      -- Go formatting goes through none-ls with `golangci-lint fmt` (see plugins/none-ls.lua)
+      disabled = { "gopls", "golangci_lint_ls" },
       timeout_ms = 3000, -- default format timeout
       -- in projects with an ESLint config, ESLint is the only formatter for JS/TS files
       filter = function(client)

@@ -15,6 +15,10 @@ return {
         -- install linters
         "trivy",
 
+        -- sqlfluff is both a linter and a formatter; mason-null-ls registers
+        -- both sources automatically once Mason installs it
+        "sqlfluff",
+
         -- install debuggers
         "debugpy",
 
