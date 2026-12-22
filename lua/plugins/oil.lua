@@ -1,11 +1,13 @@
 return {
   {
     "stevearc/oil.nvim",
-    lazy = false,
-    skip_confirm_for_simple_edits = true,
-    watch_for_changes = true,
+    ---@module 'oil'
+    ---@type oil.SetupOpts
     opts = {
       default_file_explorer = true,
+      skip_confirm_for_simple_edits = true,
+      delete_to_trash = true,
+      watch_for_changes = true,
       view_options = {
         show_hidden = true,
         is_always_hidden = function(name, bufnr)
@@ -38,6 +40,14 @@ return {
         ["g\\"] = { "actions.toggle_trash", mode = "n" },
       },
     },
+    lazy = false,
+    dependencies = {
+      { "nvim-mini/mini.icons", opts = {} },
+    },
+  },
+  {
+    "benomahony/oil-git.nvim",
+    dependencies = { "stevearc/oil.nvim" },
   },
   {
     "AstroNvim/astrocore",

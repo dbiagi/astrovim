@@ -42,6 +42,12 @@ return {
     -- client specific configuration can also go in `lsp/` in your configuration root (see `:h lsp-config`)
     config = {
       -- ["*"] = { capabilities = {} }, -- modify default LSP client settings such as capabilities
+      vtsls = {
+        settings = {
+          -- use the project's TypeScript version instead of the one bundled with vtsls
+          vtsls = { autoUseWorkspaceTsdk = true },
+        },
+      },
     },
     handlers = {},
     -- Configure buffer local auto commands to add when attaching a language server

@@ -7,6 +7,7 @@ return {
         -- install language servers
         "lua-language-server",
         "terraform-ls",
+        "vtsls",
 
         -- install formatters
         "stylua",
